@@ -1,0 +1,134 @@
+{
+  "boards": [
+    {
+      "name": "General Knowledge",
+      "categories": [
+        {
+          "name": "Animal Kingdom",
+          "questions": [
+            { "value": 200, "clue": "This black-and-white bear mainly eats bamboo.", "answer": "What is a giant panda?" },
+            { "value": 400, "clue": "A group of these clever sea mammals is called a pod.", "answer": "What are dolphins?" },
+            { "value": 600, "clue": "The world's largest living bird cannot fly but can run at remarkable speeds.", "answer": "What is an ostrich?" },
+            { "value": 800, "clue": "This amphibian can regrow a lost leg, tail, or even parts of its heart.", "answer": "What is a salamander?" },
+            { "value": 1000, "clue": "With a wingspan that can exceed 11 feet, this seabird is built for soaring.", "answer": "What is an albatross?" }
+          ]
+        },
+        {
+          "name": "Around the World",
+          "questions": [
+            { "value": 200, "clue": "This European capital is known as the City of Light.", "answer": "What is Paris?" },
+            { "value": 400, "clue": "The ancient city of Petra was carved into rock in this modern-day country.", "answer": "What is Jordan?" },
+            { "value": 600, "clue": "This is the smallest country in the world by area.", "answer": "What is Vatican City?" },
+            { "value": 800, "clue": "The Andes run along the western edge of this continent.", "answer": "What is South America?" },
+            { "value": 1000, "clue": "This Japanese island is home to the cities of Sapporo and Hakodate.", "answer": "What is Hokkaido?" }
+          ]
+        },
+        {
+          "name": "Science Lab",
+          "questions": [
+            { "value": 200, "clue": "This planet is known as the Red Planet.", "answer": "What is Mars?" },
+            { "value": 400, "clue": "Plants take in this gas from the air during photosynthesis.", "answer": "What is carbon dioxide?" },
+            { "value": 600, "clue": "This is the chemical symbol for gold.", "answer": "What is Au?" },
+            { "value": 800, "clue": "The force that pulls objects toward the center of Earth is called this.", "answer": "What is gravity?" },
+            { "value": 1000, "clue": "This is the closest star to Earth.", "answer": "What is the Sun?" }
+          ]
+        },
+        {
+          "name": "Silver Screen",
+          "questions": [
+            { "value": 200, "clue": "In this Pixar film, a clownfish searches the ocean for his son.", "answer": "What is Finding Nemo?" },
+            { "value": 400, "clue": "Dorothy follows a yellow brick road to this magical land.", "answer": "What is Oz?" },
+            { "value": 600, "clue": "This 1993 film brought cloned dinosaurs to a theme park.", "answer": "What is Jurassic Park?" },
+            { "value": 800, "clue": "In this 1994 Disney film, Simba returns to the Pride Lands.", "answer": "What is The Lion King?" },
+            { "value": 1000, "clue": "This 2010 Christopher Nolan film explores dreams within dreams.", "answer": "What is Inception?" }
+          ]
+        },
+        {
+          "name": "Word Play",
+          "questions": [
+            { "value": 200, "clue": "This word means the opposite of 'ancient.'", "answer": "What is modern?" },
+            { "value": 400, "clue": "A word that sounds like another but has a different meaning and spelling is this.", "answer": "What is a homophone?" },
+            { "value": 600, "clue": "This punctuation mark can show possession or form a contraction.", "answer": "What is an apostrophe?" },
+            { "value": 800, "clue": "The word 'buzz' is an example of this sound-copying word type.", "answer": "What is onomatopoeia?" },
+            { "value": 1000, "clue": "This long word names a fear of long words.", "answer": "What is hippopotomonstrosesquipedaliophobia?" }
+          ]
+        },
+        {
+          "name": "Food for Thought",
+          "questions": [
+            { "value": 200, "clue": "This fruit is traditionally used to make guacamole.", "answer": "What is an avocado?" },
+            { "value": 400, "clue": "Sushi is most commonly associated with this country's cuisine.", "answer": "What is Japan?" },
+            { "value": 600, "clue": "Made from a crocus, this is one of the world's most expensive spices.", "answer": "What is saffron?" },
+            { "value": 800, "clue": "The main ingredient in hummus is this legume, also called a garbanzo bean.", "answer": "What is a chickpea?" },
+            { "value": 1000, "clue": "This French pastry is named for its crescent shape.", "answer": "What is a croissant?" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nature & Space",
+      "categories": [
+        {
+          "name": "Our Solar System",
+          "questions": [
+            { "value": 200, "clue": "This is the largest planet in our solar system.", "answer": "What is Jupiter?" },
+            { "value": 400, "clue": "This planet is famous for its broad system of icy rings.", "answer": "What is Saturn?" },
+            { "value": 600, "clue": "This dwarf planet was once classified as the ninth planet.", "answer": "What is Pluto?" },
+            { "value": 800, "clue": "This planet rotates on its side, giving it extreme seasons.", "answer": "What is Uranus?" },
+            { "value": 1000, "clue": "This planet has the tallest volcano in the solar system, Olympus Mons.", "answer": "What is Mars?" }
+          ]
+        },
+        {
+          "name": "Wild Weather",
+          "questions": [
+            { "value": 200, "clue": "A flash of light produced by an electrical storm is this.", "answer": "What is lightning?" },
+            { "value": 400, "clue": "This instrument measures atmospheric pressure.", "answer": "What is a barometer?" },
+            { "value": 600, "clue": "A rotating column of air extending from a storm cloud is this.", "answer": "What is a tornado?" },
+            { "value": 800, "clue": "This scale is used to classify the strength of hurricanes.", "answer": "What is the Saffir-Simpson scale?" },
+            { "value": 1000, "clue": "This name is given to a rotating storm in the western Pacific.", "answer": "What is a typhoon?" }
+          ]
+        },
+        {
+          "name": "Deep Blue",
+          "questions": [
+            { "value": 200, "clue": "This is the largest ocean on Earth.", "answer": "What is the Pacific Ocean?" },
+            { "value": 400, "clue": "This mammal is the largest animal known to have ever lived.", "answer": "What is a blue whale?" },
+            { "value": 600, "clue": "A coral reef is built by colonies of these tiny animals.", "answer": "What are coral polyps?" },
+            { "value": 800, "clue": "This ocean zone receives too little sunlight for photosynthesis.", "answer": "What is the aphotic zone?" },
+            { "value": 1000, "clue": "This deep-sea trench contains the deepest known point in Earth's oceans.", "answer": "What is the Mariana Trench?" }
+          ]
+        },
+        {
+          "name": "Plant Life",
+          "questions": [
+            { "value": 200, "clue": "This part of a plant usually absorbs water from the soil.", "answer": "What are the roots?" },
+            { "value": 400, "clue": "This green pigment helps plants capture sunlight.", "answer": "What is chlorophyll?" },
+            { "value": 600, "clue": "A young plant growing from a seed is called this.", "answer": "What is a seedling?" },
+            { "value": 800, "clue": "These tiny pores on leaves allow gases to move in and out.", "answer": "What are stomata?" },
+            { "value": 1000, "clue": "This is the process by which plants make sugars using light energy.", "answer": "What is photosynthesis?" }
+          ]
+        },
+        {
+          "name": "Earth Science",
+          "questions": [
+            { "value": 200, "clue": "This is the solid outer layer of Earth.", "answer": "What is the crust?" },
+            { "value": 400, "clue": "Molten rock that reaches Earth's surface is called this.", "answer": "What is lava?" },
+            { "value": 600, "clue": "This scale measures a mineral's resistance to scratching.", "answer": "What is the Mohs scale?" },
+            { "value": 800, "clue": "This type of rock forms when layers of sediment are compressed over time.", "answer": "What is sedimentary rock?" },
+            { "value": 1000, "clue": "The supercontinent that existed before the continents drifted apart was called this.", "answer": "What is Pangaea?" }
+          ]
+        },
+        {
+          "name": "Amazing Animals",
+          "questions": [
+            { "value": 200, "clue": "This animal is known for changing its color to blend into its surroundings.", "answer": "What is a chameleon?" },
+            { "value": 400, "clue": "This Australian mammal carries its young in a pouch.", "answer": "What is a kangaroo?" },
+            { "value": 600, "clue": "This is the only mammal capable of true sustained flight.", "answer": "What is a bat?" },
+            { "value": 800, "clue": "This insect builds large colonies ruled by a queen.", "answer": "What is an ant?" },
+            { "value": 1000, "clue": "This marine invertebrate has three hearts and blue blood.", "answer": "What is an octopus?" }
+          ]
+        }
+      ]
+    }
+  ]
+}

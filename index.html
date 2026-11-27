@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071849" />
+  <title>Quiz Board</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="mobile-mode">
+<main class="app-shell">
+  <header class="topbar">
+    <button id="home-button" class="back-button home-button" type="button" hidden>Leave room</button>
+    <a class="wordmark" href="./"><span>QUIZ</span> BOARD</a>
+    <div class="topbar-actions">
+      <button id="fullscreen-button" class="fullscreen-button" type="button" hidden>Fullscreen</button>
+      <div class="show-status">YOUR GAME, YOUR RULES</div>
+    </div>
+  </header>
+  <p id="notice" class="app-notice" role="status" aria-live="polite"></p>
+  <section id="home-view" class="view mobile-screen">
+    <p class="eyebrow">WELCOME TO GAME NIGHT</p>
+    <h1>Let's play.</h1>
+    <p>Host a game or join your friends.</p>
+    <div class="mode-options">
+      <button id="choose-host" class="mode-button" type="button">Host game<small>Choose a board and run the show</small></button>
+      <button id="choose-join" class="mode-button" type="button">Join game<small>Enter a code and take your place</small></button>
+    </div>
+    <form id="host-form" class="mobile-form" hidden>
+      <h2>Create your lobby</h2>
+      <label for="board-select">Game board</label>
+      <select id="board-select" required disabled><option value="">Loading boards...</option></select>
+      <button id="create-room" class="start-button" type="submit" disabled>Create lobby</button>
+    </form>
+    <form id="join-form" class="mobile-form" hidden>
+      <h2>Join your game</h2>
+      <label for="join-name">Your name</label>
+      <input id="join-name" maxlength="24" autocomplete="nickname" required />
+      <label for="room-code">8-digit game code</label>
+      <input id="room-code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required />
+      <button class="start-button" type="submit">Join game</button>
+    </form>
+  </section>
+  <div id="room-banner" class="room-banner" hidden>
+    <span id="room-banner-text"></span>
+    <button id="copy-display-link" class="small-gold-button" type="button" hidden>Copy display link</button>
+    <p id="display-link-fallback" hidden></p>
+  </div>
+  <section id="lobby-view" class="view mobile-screen" hidden>
+    <p class="eyebrow">YOUR ROOM IS READY</p>
+    <h1>Game lobby</h1>
+    <p>Join with this game code</p>
+    <strong id="lobby-code" class="lobby-code"></strong>
+    <p id="lobby-board"></p>
+    <h2>Players <span id="player-count"></span></h2>
+    <ul id="lobby-players" class="lobby-players" aria-live="polite"></ul>
+    <div id="host-lobby-controls" hidden>
+      <form id="add-player-form" class="mobile-form">
+        <label for="add-player-name">Add a player here</label>
+        <input id="add-player-name" maxlength="24" placeholder="Player name" required />
+        <button class="secondary-button" type="submit">Add player</button>
+      </form>
+      <button id="start-game" class="start-button wide-button" type="button" disabled>Start game</button>
+    </div>
+    <p id="lobby-wait">Waiting for the host to start.</p>
+  </section>
+  <section id="player-view" class="view mobile-screen" hidden>
+    <p class="eyebrow">YOU'RE IN</p>
+    <h1 id="player-name"></h1>
+    <p>Game code <strong id="player-code"></strong></p>
+    <p id="player-status" class="join-status" role="status">Joined successfully</p>
+    <strong id="player-score" class="personal-score">$0</strong>
+    <p id="player-phase"></p>
+  </section>
+  <section id="host-view" class="view mobile-screen" hidden>
+    <p class="eyebrow">HOST CONTROLS</p>
+    <h1 id="host-title">Choose a clue</h1>
+    <div id="host-categories" class="host-categories"></div>
+    <div id="host-clue" hidden>
+      <p id="host-clue-label" class="eyebrow"></p>
+      <p id="host-question" class="host-question"></p>
+      <button id="host-reveal" class="start-button wide-button" type="button">Reveal answer</button>
+      <div id="host-answer-panel" hidden>
+        <p class="eyebrow">CORRECT RESPONSE</p>
+        <p id="host-answer" class="host-question"></p>
+      </div>
+      <h2>Update scores</h2>
+      <div id="host-score-controls"></div>
+      <button id="host-back" class="secondary-button wide-button" type="button">Back to board</button>
+    </div>
+    <div id="host-score-summary"></div>
+  </section>
+  <section id="board-view" class="view board-view" aria-label="Game board" hidden>
+    <div class="game-layout"><div class="board-column">
+      <div class="board-scroll"><div id="board" class="board"></div></div>
+      <p id="board-message" class="board-message" role="status"></p>
+    </div></div>
+  </section>
+  <section id="clue-view" class="view clue-view" aria-labelledby="category-title" hidden>
+    <div class="clue-topline"><p id="category-title" class="clue-category"></p><div id="clue-value" class="clue-value"></div></div>
+    <div class="clue-card">
+      <div class="ornament" aria-hidden="true"><span></span> &#10022; <span></span></div>
+      <p id="clue-text" class="clue-text"></p>
+      <div id="answer-panel" class="answer-panel" hidden><p class="answer-label">THE CORRECT RESPONSE</p><p id="answer-text" class="answer-text"></p></div>
+    </div>
+  </section>
+  <aside id="players-panel" class="players-panel" aria-label="Player scores" hidden><div id="player-scores" class="player-scores" aria-live="polite"></div></aside>
+  <footer class="footer"><span>THE QUIZ BOARD</span><span>MAKE IT A GOOD QUESTION.</span></footer>
+</main>
+</body>
+</html>
