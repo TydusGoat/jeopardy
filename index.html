@@ -40,7 +40,12 @@
       <input id="join-name" maxlength="24" autocomplete="nickname" required />
       <label for="room-code">8-digit game code</label>
       <input id="room-code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required />
-      <button class="start-button" type="submit">Join game</button>
+      <label for="join-avatar">Choose your avatar</label>
+      <div class="avatar-picker">
+        <img id="join-avatar-preview" class="avatar-preview" src="public/avatars/fox.svg" alt="Selected avatar" />
+        <select id="join-avatar" required disabled><option value="">Loading avatars...</option></select>
+      </div>
+      <button id="join-game-button" class="start-button" type="submit" disabled>Confirm and join</button>
     </form>
   </section>
   <div id="room-banner" class="room-banner" hidden>
@@ -49,30 +54,49 @@
     <p id="display-link-fallback" hidden></p>
   </div>
   <section id="lobby-view" class="view mobile-screen" hidden>
-    <p class="eyebrow">YOUR ROOM IS READY</p>
-    <h1>Game lobby</h1>
-    <p>Join with this game code</p>
-    <strong id="lobby-code" class="lobby-code"></strong>
-    <p id="lobby-board"></p>
-    <h2>Players <span id="player-count"></span></h2>
-    <ul id="lobby-players" class="lobby-players" aria-live="polite"></ul>
+    <div class="lobby-header"><span class="sr-only">Game code</span><strong id="lobby-code" class="lobby-code"></strong></div>
+    <h1 class="sr-only">Game lobby</h1>
+    <p class="sr-only">Players <span id="player-count"></span></p>
+    <div id="lobby-stage" class="lobby-stage">
+      <div class="lobby-center">
+        <span class="lobby-spark" aria-hidden="true">✦</span>
+        <div class="lobby-logo">QUIZ<span>BOARD</span></div>
+        <p id="lobby-board"></p>
+        <p id="lobby-wait">Waiting for the host to start.</p>
+      </div>
+      <ul id="lobby-players" class="lobby-players" aria-label="Joined players" aria-live="polite" aria-relevant="additions removals"></ul>
+    </div>
     <div id="host-lobby-controls" hidden>
+      <div class="buzzer-setting">
+        <label for="buzzers-enabled">Player buzzers</label>
+        <select id="buzzers-enabled"><option value="false">Off</option><option value="true">On</option></select>
+        <p>When on, players can buzz once while a question is showing.</p>
+      </div>
       <form id="add-player-form" class="mobile-form">
         <label for="add-player-name">Add a player here</label>
         <input id="add-player-name" maxlength="24" placeholder="Player name" required />
+        <label for="add-player-avatar">Avatar</label>
+        <div class="avatar-picker">
+          <img id="add-player-avatar-preview" class="avatar-preview" src="public/avatars/fox.svg" alt="Selected avatar" />
+          <select id="add-player-avatar" required disabled><option value="">Loading avatars...</option></select>
+        </div>
         <button class="secondary-button" type="submit">Add player</button>
       </form>
       <button id="start-game" class="start-button wide-button" type="button" disabled>Start game</button>
     </div>
-    <p id="lobby-wait">Waiting for the host to start.</p>
   </section>
   <section id="player-view" class="view mobile-screen" hidden>
     <p class="eyebrow">YOU'RE IN</p>
+    <div class="personal-avatar"><img id="player-avatar" src="public/avatars/fox.svg" alt="Your avatar" /><span class="you-badge">You</span></div>
     <h1 id="player-name"></h1>
     <p>Game code <strong id="player-code"></strong></p>
     <p id="player-status" class="join-status" role="status">Joined successfully</p>
     <strong id="player-score" class="personal-score">$0</strong>
     <p id="player-phase"></p>
+    <div class="player-buzzer">
+      <p id="buzzer-status" class="buzzer-status" role="status" aria-live="polite">Off</p>
+      <button id="buzz-button" class="buzz-button" type="button" disabled aria-describedby="buzzer-status">BUZZ</button>
+    </div>
   </section>
   <section id="host-view" class="view mobile-screen" hidden>
     <p class="eyebrow">HOST CONTROLS</p>
@@ -81,11 +105,12 @@
     <div id="host-clue" hidden>
       <p id="host-clue-label" class="eyebrow"></p>
       <p id="host-question" class="host-question"></p>
-      <button id="host-reveal" class="start-button wide-button" type="button">Reveal answer</button>
       <div id="host-answer-panel" hidden>
-        <p class="eyebrow">CORRECT RESPONSE</p>
+        <p class="eyebrow">HOST-ONLY ANSWER</p>
         <p id="host-answer" class="host-question"></p>
       </div>
+      <button id="host-reveal" class="start-button wide-button" type="button">Reveal answer to players</button>
+      <p id="host-buzzer-status" class="host-buzzer-status" role="status"></p>
       <h2>Update scores</h2>
       <div id="host-score-controls"></div>
       <button id="host-back" class="secondary-button wide-button" type="button">Back to board</button>

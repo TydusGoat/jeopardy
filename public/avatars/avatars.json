@@ -1,0 +1,34 @@
+[
+  {
+    "file": "fox.svg",
+    "name": "Fox"
+  },
+  {
+    "file": "cat.svg",
+    "name": "Cat"
+  },
+  {
+    "file": "frog.svg",
+    "name": "Frog"
+  },
+  {
+    "file": "robot.svg",
+    "name": "Robot"
+  },
+  {
+    "file": "octopus.svg",
+    "name": "Octopus"
+  },
+  {
+    "file": "ghost.svg",
+    "name": "Ghost"
+  },
+  {
+    "file": "owl.svg",
+    "name": "Owl"
+  },
+  {
+    "file": "alien.svg",
+    "name": "Alien"
+  }
+]
